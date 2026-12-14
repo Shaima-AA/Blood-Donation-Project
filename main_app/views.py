@@ -3,10 +3,10 @@ from django.views.generic import CreateView, ListView, DetailView, UpdateView, D
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.forms import UserCreationForm
-from models import Announcement , DonationRequest
+from .models import Announcement , DonationRequest
+from .forms import AnnouncementForm, DonationRequestForm
 
 
-from .models import Announcement, DonationRequest
 
 
 # Create your views here.
@@ -34,4 +34,43 @@ class HospitalOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
 class AnnouncementListView (LoginRequiredMixin, ListView):
     model : Announcement 
     template_name = 'announcement_list.html'
-    
+    context_object_name = 'announcements'
+    queryset = Announcement.objects.filter(isOpen=True)
+
+
+class AnnouncementDetailView(LoginRequiredMixin, DetailView):
+    model = Announcement
+    template_name = 'announcement_details.html'
+    context_object_name = 'announcement'
+    pk_url_kwarg = 'announcement_id'
+
+
+class AnnouncementCreateView(HospitalOnlyMixin, CreateView):
+    model = Announcement
+    form_class = AnnouncementForm
+    template_name = 'announcement_form.html'
+    success_url = '/dashboard/'
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        return super().form_valid(form)
+
+
+class AnnouncementUpdateView(HospitalOnlyMixin, UpdateView):
+    model = Announcement
+    form_class = AnnouncementForm
+    template_name = 'announcement_form.html'
+    pk_url_kwarg = 'announcement_id'
+    success_url = '/dashboard/'
+
+    def get_queryset(self):
+        return Announcement.objects.filter(created_by=self.request.user)
+
+class AnnouncementDeleteView(HospitalOnlyMixin, DeleteView):
+    model = Announcement
+    template_name = 'announcement_confirm_delete.html'
+    pk_url_kwarg = 'announcement_id'
+    success_url = '/dashboard/'
+
+    def get_queryset(self):
+        return Announcement.objects.filter(created_by=self.request.user)
