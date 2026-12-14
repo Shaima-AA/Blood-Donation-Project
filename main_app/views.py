@@ -21,7 +21,7 @@ def homepage(request):
 class SignUpView(CreateView):
     template_name = "registration/signup.html"
     form_class = UserCreationForm
-    success_url = "/login"  # or your home
+    success_url = "/auth/login"  # or your home
 
 ##
 class HospitalOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -32,10 +32,10 @@ class HospitalOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
 
 #hospital announcment CRUD
 class AnnouncementListView (LoginRequiredMixin, ListView):
-    model : Announcement 
+    model = Announcement  
     template_name = 'announcement_list.html'
     context_object_name = 'announcements'
-    queryset = Announcement.objects.filter(isOpen=True)
+    queryset = Announcement.objects.filter(is_open=True)
 
 
 class AnnouncementDetailView(LoginRequiredMixin, DetailView):
@@ -74,3 +74,18 @@ class AnnouncementDeleteView(HospitalOnlyMixin, DeleteView):
 
     def get_queryset(self):
         return Announcement.objects.filter(created_by=self.request.user)
+
+
+
+
+@login_required
+def dashboard(request):
+    if request.user.is_staff:
+        return render(request, 'hospital_dashboard.html', {
+            'announcements': Announcement.objects.filter(created_by=request.user),
+            'requests': DonationRequest.objects.filter(announcement__created_by=request.user),
+        })
+    return render(request, 'user_dashboard.html', {
+        'announcements': Announcement.objects.filter(is_open=True),
+        'my_requests': DonationRequest.objects.filter(donor=request.user),
+    })

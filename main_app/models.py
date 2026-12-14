@@ -21,18 +21,18 @@ Status = [
     ("rejected", "Rejected"),
     ("completed", "Completed"),
 ]
-class Announcement (models.Model):
-    title= models.CharField(max_length=80 , null= True)
-    description = models.CharField(models.TextField())
-    bloodType = models.CharField (max_length=3 , choices= Blood_Types)
-    urgency = models.CharField(max_length=10 , choices= Urgency , default='normal')
+class Announcement(models.Model):
+    title = models.CharField(max_length=150)
+    description = models.TextField()
+    blood_type = models.CharField(max_length=3, choices=Blood_Types)
+    urgency = models.CharField(max_length=10, choices=Urgency, default='normal')
     date = models.DateField()
-    isOpen = models.BooleanField()
+    is_open = models.BooleanField(default=True)
     created_by = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='announcements_created')
 
     def __str__(self):
         return self.title
-    
+
     class Meta:
         db_table = 'announcements'
         ordering = ['date']
@@ -42,7 +42,7 @@ class Announcement (models.Model):
 class DonationRequest (models.Model):
     announcement = models.ForeignKey(Announcement, on_delete=models.CASCADE, related_name='requests')
     donor = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='donation_requests')
-    blood_type = models.CharField(max_length=3, choices= Blood_Types)
+    blood_type = models.CharField(max_length=3, choices=Blood_Types)
     donation_date = models.DateField()
     message = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=Status, default="pending")
