@@ -68,7 +68,7 @@ class AnnouncementUpdateView(HospitalOnlyMixin, UpdateView):
 
 class AnnouncementDeleteView(HospitalOnlyMixin, DeleteView):
     model = Announcement
-    template_name = 'announcement_confirm_delete.html'
+    template_name = 'announcement_delete.html'
     pk_url_kwarg = 'announcement_id'
     success_url = '/dashboard/'
 

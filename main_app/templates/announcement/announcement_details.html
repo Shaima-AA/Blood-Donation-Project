@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+  <h1>{{ announcement.title }}</h1>
+
+  <p>{{ announcement.description }}</p>
+
+  <ul>
+    <li>Blood type needed: <strong>{{ announcement.blood_type }}</strong></li>
+    <li>Urgency: {{ announcement.get_urgency_display }}</li>
+    <li>Date: {{ announcement.date }}</li>
+    <li>Status: {% if announcement.is_open %}Open{% else %}Closed{% endif %}</li>
+    <li>Posted by: {{ announcement.created_by.username }}</li>
+  </ul>
+
+  {% if not user.is_staff and announcement.is_open %}
+    <a href="/announcements/{{ announcement.id }}/apply/">Apply to donate</a>
+  {% endif %}
+
+  {% if user.is_staff and announcement.created_by == user %}
+    <a href="/announcements/{{ announcement.id }}/update/">Edit</a> |
+    <a href="/announcements/{{ announcement.id }}/delete/">Delete</a>
+  {% endif %}
+
+  <p><a href="/announcements/">Back to announcements</a></p>
+{% endblock %}

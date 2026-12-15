@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Announcements{% endblock %}
+
+{% block content %}
+  <h1>Open announcements</h1>
+
+  {% for announcement in announcements %}
+    <div>
+      <h3>{{ announcement.title }}</h3>
+      <p>
+        Blood type: <strong>{{ announcement.blood_type }}</strong> |
+        Urgency: {{ announcement.get_urgency_display }} |
+        Date: {{ announcement.date }}
+      </p>
+      <a href="/announcements/{{ announcement.id }}/">View details</a>
+    </div>
+    <hr>
+  {% empty %}
+    <p>No open announcements right now.</p>
+  {% endfor %}
+{% endblock %}
