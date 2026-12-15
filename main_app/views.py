@@ -89,3 +89,8 @@ def dashboard(request):
         'announcements': Announcement.objects.filter(is_open=True),
         'my_requests': DonationRequest.objects.filter(donor=request.user),
     })
+
+
+
+##Donation request views
+
