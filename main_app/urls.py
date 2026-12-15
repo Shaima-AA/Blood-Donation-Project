@@ -15,5 +15,9 @@ urlpatterns = [
 
 
     path('announcements/<int:announcement_id>/apply/', views.RequestCreateView.as_view()),
+    path('requests/', views.RequestListView.as_view()),
+    path('requests/<int:request_id>/', views.RequestDetailView.as_view()),
+
+
     
 ]
