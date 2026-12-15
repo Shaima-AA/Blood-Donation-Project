@@ -119,15 +119,16 @@ class RequestCreateView(LoginRequiredMixin, CreateView):
     model = DonationRequest
     form_class = DonationRequestForm
     template_name = 'request_form.html'
-    success_url= '/request_list'
+    success_url = '/requests/'
 
     def form_valid(self, form):
         announcement = get_object_or_404(Announcement, id=self.kwargs['announcement_id'], is_open=True)
         if DonationRequest.objects.filter(announcement=announcement, donor=self.request.user).exists():
-            form.add_error(None)
+            form.add_error(None, 'You already applied to this announcement.')
             return self.form_invalid(form)
         form.instance.announcement = announcement
         form.instance.donor = self.request.user
+        
         return super().form_valid(form)
 
 
@@ -136,7 +137,7 @@ class RequestUpdateView (LoginRequiredMixin , UpdateView):
     form_class = DonationRequestForm
     template_name = 'request_form.html'
     pk_url_kwarg = 'request_id'
-    success_url = '/request_list'
+    success_url = '/requests/'
     
     def get_queryset(self):
         return DonationRequest.objects.filter(donor=self.request.user, status='pending')
@@ -144,10 +145,9 @@ class RequestUpdateView (LoginRequiredMixin , UpdateView):
 
 class RequestDeleteView (LoginRequiredMixin, DeleteView):
     model = DonationRequest
-    form_class = DonationRequestForm
     template_name = 'request_delete.html'
     pk_url_kwarg = 'request_id'
-    success_url = '/request_list' 
+    success_url = '/requests/' 
 
     def get_queryset(self):
             return DonationRequest.objects.filter(donor=self.request.user, status='pending')
@@ -164,3 +164,5 @@ def update_request_status(request, request_id, new_status):
             donation_request.save()
 
     return redirect('/dashboard/')
+
+#adding donation time and contact number
