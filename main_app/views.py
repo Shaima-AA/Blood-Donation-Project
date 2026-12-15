@@ -142,3 +142,12 @@ class RequestUpdateView (LoginRequiredMixin , UpdateView):
         return DonationRequest.objects.filter(donor=self.request.user, status='pending')
 
 
+class RequestDeleteView (LoginRequiredMixin, DeleteView):
+    model = DonationRequest
+    form_class = DonationRequestForm
+    template_name = 'request_delete.html'
+    pk_url_kwarg = 'request_id'
+    success_url = '/request_list' 
+
+    def get_queryset(self):
+            return DonationRequest.objects.filter(donor=self.request.user, status='pending')
