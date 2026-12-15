@@ -129,3 +129,16 @@ class RequestCreateView(LoginRequiredMixin, CreateView):
         form.instance.announcement = announcement
         form.instance.donor = self.request.user
         return super().form_valid(form)
+
+
+class RequestUpdateView (LoginRequiredMixin , UpdateView):
+    model = DonationRequest
+    form_class = DonationRequestForm
+    template_name = 'request_form.html'
+    pk_url_kwarg = 'request_id'
+    success_url = '/request_list'
+    
+    def get_queryset(self):
+        return DonationRequest.objects.filter(donor=self.request.user, status='pending')
+
+
