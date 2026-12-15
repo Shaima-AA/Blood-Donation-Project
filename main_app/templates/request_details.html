@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Request details{% endblock %}
+
+{% block content %}
+  <h1>Request details</h1>
+
+  <ul>
+    <li>Announcement: <a href="/announcements/{{ donation_request.announcement.id }}/">{{ donation_request.announcement.title }}</a></li>
+    <li>Blood type: {{ donation_request.blood_type }}</li>
+    <li>Preferred date: {{ donation_request.donation_date }}</li>
+    <li>Message: {{ donation_request.message }}</li>
+    <li>Status: <strong>{{ donation_request.get_status_display }}</strong></li>
+  </ul>
+
+  <p><a href="/requests/">Back to my requests</a></p>
+{% endblock %}
