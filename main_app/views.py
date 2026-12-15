@@ -113,3 +113,19 @@ class RequestDetailView(LoginRequiredMixin, DetailView):
     def get_queryset(self):
         return DonationRequest.objects.filter(donor=self.request.user)
 
+
+
+class RequestCreateView(LoginRequiredMixin, CreateView):
+    model = DonationRequest
+    form_class = DonationRequestForm
+    template_name = 'request_form.html'
+    success_url= '/request_list'
+
+    def form_valid(self, form):
+        announcement = get_object_or_404(Announcement, id=self.kwargs['announcement_id'], is_open=True)
+        if DonationRequest.objects.filter(announcement=announcement, donor=self.request.user).exists():
+            form.add_error(None)
+            return self.form_invalid(form)
+        form.instance.announcement = announcement
+        form.instance.donor = self.request.user
+        return super().form_valid(form)
