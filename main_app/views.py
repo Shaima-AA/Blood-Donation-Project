@@ -30,7 +30,7 @@ class HospitalOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
 
 
 
-##hospital announcment CRUD
+##---------------------hospital announcment CRUD--------------------#
 class AnnouncementListView (LoginRequiredMixin, ListView):
     model = Announcement  
     template_name = 'announcement_list.html'
@@ -92,9 +92,7 @@ def dashboard(request):
 
 
 
-##Donation request CRUD
-
-
+##---------------------Donation request CRUD---------------------#
 
 class RequestListView (LoginRequiredMixin , ListView):
     model = DonationRequest
@@ -103,3 +101,15 @@ class RequestListView (LoginRequiredMixin , ListView):
 
     def get_queryset(self):
         return DonationRequest.objects.filter(donor = self.request.user)
+
+
+
+class RequestDetailView(LoginRequiredMixin, DetailView):
+    model = DonationRequest
+    template_name = 'request_details.html'
+    context_object_name = 'donation_request'
+    pk_url_kwarg = 'request_id'
+
+    def get_queryset(self):
+        return DonationRequest.objects.filter(donor=self.request.user)
+
