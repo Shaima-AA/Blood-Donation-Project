@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel request{% endblock %}
+
+{% block content %}
+  <h1>Cancel request</h1>
+  <p>Are you sure you want to cancel your request for "{{ object.announcement.title }}"?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, cancel it</button>
+    <a href="/requests/">Go back</a>
+  </form>
+{% endblock %}
