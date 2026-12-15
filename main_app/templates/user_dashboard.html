@@ -12,3 +12,27 @@
       <th>Preferred date</th>
       <th>Status</th>
     </tr>
+{% for r in my_requests %}
+      <tr>
+        <td>{{ r.announcement.title }}</td>
+        <td>{{ r.donation_date }}</td>
+        <td>{{ r.get_status_display }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">You have not applied to any announcement yet.</td></tr>
+    {% endfor %}
+  </table>
+  <p><a href="/requests/">See all my requests</a></p>
+
+  <h2>Open announcements</h2>
+  {% for announcement in announcements %}
+    <div>
+      <strong>{{ announcement.title }}</strong> -
+      {{ announcement.blood_type }} -
+      {{ announcement.get_urgency_display }} -
+      <a href="/announcements/{{ announcement.id }}/">View details</a>
+    </div>
+  {% empty %}
+    <p>No open announcements right now.</p>
+  {% endfor %}
+{% endblock %}
