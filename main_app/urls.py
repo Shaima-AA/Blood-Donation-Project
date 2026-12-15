@@ -3,12 +3,17 @@ from . import views
 
 
 urlpatterns = [
-    path('', views.homepage, name='homepage'),
-    path('auth/sign-up/', views.SignUpView.as_view(), name='signup'),
-    path('announcements/', views.AnnouncementListView.as_view(), name='announcement_list'),
-    path('announcements/create/', views.AnnouncementCreateView.as_view(), name='announcement_create'),
-    path('announcements/<int:announcement_id>/', views.AnnouncementDetailView.as_view(), name='announcement_details'),
-    path('announcements/<int:announcement_id>/update/', views.AnnouncementUpdateView.as_view(), name='announcement_update'),
-    path('announcements/<int:announcement_id>/delete/', views.AnnouncementDeleteView.as_view(), name='announcement_delete'),
-    path('dashboard/', views.dashboard, name='dashboard'),
+    path('', views.homepage),
+    path('auth/sign-up/', views.SignUpView.as_view()),
+    path('announcements/', views.AnnouncementListView.as_view()),
+    path('announcements/create/', views.AnnouncementCreateView.as_view()),
+    path('announcements/<int:announcement_id>/', views.AnnouncementDetailView.as_view()),
+    path('announcements/<int:announcement_id>/update/', views.AnnouncementUpdateView.as_view()),
+    path('announcements/<int:announcement_id>/delete/', views.AnnouncementDeleteView.as_view()),
+    path('dashboard/', views.dashboard),
+
+
+
+    path('announcements/<int:announcement_id>/apply/', views.RequestCreateView.as_view()),
+    
 ]
