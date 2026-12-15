@@ -151,3 +151,16 @@ class RequestDeleteView (LoginRequiredMixin, DeleteView):
 
     def get_queryset(self):
             return DonationRequest.objects.filter(donor=self.request.user, status='pending')
+
+
+#hospital approves or rejects
+@login_required
+def update_request_status(request, request_id, new_status):
+    donation_request = DonationRequest.objects.get(id=request_id)
+
+    if request.user.is_staff and donation_request.announcement.created_by == request.user:
+        if new_status in ['approved', 'rejected', 'completed']:
+            donation_request.status = new_status
+            donation_request.save()
+
+    return redirect('/dashboard/')

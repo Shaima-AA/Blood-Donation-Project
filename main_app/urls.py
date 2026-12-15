@@ -19,7 +19,7 @@ urlpatterns = [
     path('requests/<int:request_id>/', views.RequestDetailView.as_view()),
     path('requests/<int:request_id>/update/', views.RequestUpdateView.as_view()),
     path('requests/<int:request_id>/delete/', views.RequestDeleteView.as_view()),
-
-
     
+    path('requests/<int:request_id>/<str:new_status>/', views.update_request_status),
+        
 ]
