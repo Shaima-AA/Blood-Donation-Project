@@ -10,7 +10,7 @@
   <ul>
     <li>Blood type needed: <strong>{{ announcement.blood_type }}</strong></li>
     <li>Urgency: {{ announcement.get_urgency_display }}</li>
-    <li>Date: {{ announcement.date }}</li>
+    <li>Donation Date: {{ announcement.date }}</li>
     <li>Status: {% if announcement.is_open %}Open{% else %}Closed{% endif %}</li>
     <li>Posted by: {{ announcement.created_by.username }}</li>
   </ul>

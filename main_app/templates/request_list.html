@@ -8,14 +8,14 @@
   <table border="1" cellpadding="6">
     <tr>
       <th>Announcement</th>
-      <th>Preferred date</th>
+      <th>Donation date</th>
       <th>Status</th>
       <th>Actions</th>
     </tr>
     {% for r in requests %}
       <tr>
         <td>{{ r.announcement.title }}</td>
-        <td>{{ r.donation_date }}</td>
+        <td>{{ r.announcement.date }}</td>
         <td>{{ r.get_status_display }}</td>
         <td>
           <a href="/requests/{{ r.id }}/">View</a>

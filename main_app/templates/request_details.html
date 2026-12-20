@@ -8,7 +8,7 @@
   <ul>
     <li>Announcement: <a href="/announcements/{{ donation_request.announcement.id }}/">{{ donation_request.announcement.title }}</a></li>
     <li>Blood type: {{ donation_request.blood_type }}</li>
-    <li>Preferred date: {{ donation_request.donation_date }}</li>
+    
     <li>Contact Number: {{ donation_request.contact_number }}</li>
     <li>Status: <strong>{{ donation_request.get_status_display }}</strong></li>
   </ul>
