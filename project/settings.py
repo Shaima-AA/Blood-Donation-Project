@@ -142,8 +142,8 @@ MAILERS = {
 
 # Auth Redirects
 LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "/"       # after successful login
-LOGOUT_REDIRECT_URL = "login"     # after logout
+LOGIN_REDIRECT_URL = "/dashboard/"       # after successful login
+LOGOUT_REDIRECT_URL = "/"     # after logout
 
 
 
