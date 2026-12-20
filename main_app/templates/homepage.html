@@ -17,21 +17,7 @@
   <a href="/auth/login/">Hospital login</a>
   
 
-  <h2>Latest announcements</h2>
 
-  {% for announcement in announcements %}
-    <div>
-      <h3>{{ announcement.title }}</h3>
-      <p>
-        Blood type: <strong>{{ announcement.blood_type }}</strong> |
-        Urgency: {{ announcement.get_urgency_display }} |
-        Date: {{ announcement.date }}
-      </p>
-      <a href="/announcements/{{ announcement.id }}/">View details</a>
-    </div>
-  {% empty %}
-    <p>No open announcements right now.</p>
-  {% endfor %}
 
 
 
