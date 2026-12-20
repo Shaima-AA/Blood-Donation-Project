@@ -44,7 +44,7 @@ class DonationRequest (models.Model):
     donor = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, related_name='donation_requests')
     blood_type = models.CharField(max_length=3, choices=Blood_Types)
     donation_date = models.DateField()
-    message = models.TextField(blank=True)
+    contact_number = models.CharField(blank=True)
     status = models.CharField(max_length=10, choices=Status, default="pending")
 
     def __str__(self):

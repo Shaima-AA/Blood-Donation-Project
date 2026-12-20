@@ -10,5 +10,5 @@ class AnnouncementForm(forms.ModelForm):
 class DonationRequestForm(forms.ModelForm):
     class Meta:
         model = DonationRequest
-        fields = ['blood_type', 'donation_date', 'message']
+        fields = ['blood_type', 'donation_date', 'contact_number']
         widgets = {'donation_date': forms.DateInput(attrs={'type': 'date'})}

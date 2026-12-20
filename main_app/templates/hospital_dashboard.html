@@ -39,7 +39,7 @@
       <th>Donor</th>
       <th>Blood type</th>
       <th>Preferred date</th>
-      <th>Message</th>
+      <th>Contact Number</th>
       <th>Status</th>
       <th>Actions</th>
     </tr>
@@ -49,7 +49,7 @@
         <td>{{ r.donor.username }}</td>
         <td>{{ r.blood_type }}</td>
         <td>{{ r.donation_date }}</td>
-        <td>{{ r.message }}</td>
+        <td>{{ r.contact_number }}</td>
         <td>{{ r.get_status_display }}</td>
         <td>
           {% if r.status == 'pending' %}
