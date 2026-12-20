@@ -17,11 +17,12 @@
 
       {% if user.is_staff %}
         <a href="/announcements/create/">Post Announcement</a>
+        <a href="/dashboard/">Dashboard</a>
       {% else %}
         <a href="/requests/">My Requests</a>
       {% endif %}
 
-      <a href="/dashboard/">Dashboard</a>
+      
 
       <form method="post" action="/auth/logout/" style="display:inline;">
         {% csrf_token %}
