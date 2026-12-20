@@ -3,15 +3,17 @@
 {% block title %}Request details{% endblock %}
 
 {% block content %}
-  <h1>Request details</h1>
+  <div class="card">
+    <h1>Request details</h1>
 
-  <ul>
-    <li>Announcement: <a href="/announcements/{{ donation_request.announcement.id }}/">{{ donation_request.announcement.title }}</a></li>
-    <li>Blood type: {{ donation_request.blood_type }}</li>
-    
-    <li>Contact Number: {{ donation_request.contact_number }}</li>
-    <li>Status: <strong>{{ donation_request.get_status_display }}</strong></li>
-  </ul>
+    <ul>
+      <li>Announcement: <a href="/announcements/{{ donation_request.announcement.id }}/">{{ donation_request.announcement.title }}</a></li>
+      <li>Blood type: {{ donation_request.blood_type }}</li>
+      <li>Donation date: {{ donation_request.announcement.date }}</li>
+      <li>Contact number: {{ donation_request.contact_number }}</li>
+      <li>Status: <span class="badge {{ donation_request.status }}">{{ donation_request.get_status_display }}</span></li>
+    </ul>
+  </div>
 
   <p><a href="/requests/">Back to my requests</a></p>
 {% endblock %}

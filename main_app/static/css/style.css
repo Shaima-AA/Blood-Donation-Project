@@ -1,0 +1,162 @@
+* { box-sizing: border-box; }
+
+
+
+.announcement-title { margin: 0 0 4px; }
+.announcement-meta { color: #555; margin: 0 0 10px; }
+.details-list { list-style: none; padding: 0; }
+.details-list li { padding: 4px 0; }
+
+
+.home-title { text-align: center; font-size: 32px; margin: 10px 0 24px; }
+.home-section { margin-top: 28px; }
+.home-text { color: #555; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fafafa;
+  color: #222;
+  line-height: 1.5;
+}
+
+a { color: #C62828; }
+
+/* ---------- Navbar ---------- */
+nav {
+  background: #C62828;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+}
+nav a, nav button {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+nav a:hover, nav button:hover { text-decoration: underline; }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  margin-right: auto;
+}
+.logo:hover { text-decoration: none; }
+.logo-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Layout ---------- */
+main { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+footer { text-align: center; padding: 24px; color: #777; font-size: 14px; }
+h1, h2, h3 { color: #222; }
+
+/* ---------- Cards and hero ---------- */
+.hero {
+  background: #f5f5f5;
+  border-radius: 6px;
+  text-align: center;
+  padding: 32px 18px;
+  margin-bottom: 20px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Buttons ---------- */
+.btn, button, input[type="submit"] {
+  display: inline-block;
+  background: #C62828;
+  color: #fff;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover, button:hover { background: #A81F1F; }
+.btn-light { background: #eee; color: #222; }
+.btn-light:hover { background: #ddd; }
+.btn-outline { background: transparent; color: #C62828; border: 1px solid #C62828; }
+.btn-outline:hover { background: #fdecec; }
+.btn-green { background: #3B6D11; }
+.btn-green:hover { background: #2d550c; }
+
+nav button:hover { background: none; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.normal    { background: #EFEFEF; color: #444444; }
+.urgent    { background: #FAEEDA; color: #633806; }
+.critical  { background: #FCEBEB; color: #791F1F; }
+.pending   { background: #FAEEDA; color: #633806; }
+.approved  { background: #EAF3DE; color: #27500A; }
+.rejected  { background: #FCEBEB; color: #791F1F; }
+.completed { background: #E6F1FB; color: #0C447C; }
+
+/* ---------- Blood type circle ---------- */
+.blood-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #C62828;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 20px; }
+th, td { border: 1px solid #ddd !important; padding: 10px !important; text-align: left; }
+th { background: #f3f3f3; }
+
+/* ---------- Forms ---------- */
+form p { margin-bottom: 14px; }
+label { display: inline-block; min-width: 110px; vertical-align: top; }
+input[type="text"], input[type="password"], input[type="date"],
+input[type="number"], select, textarea {
+  padding: 8px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+}
+.errorlist { color: #C62828; list-style: none; padding: 0; margin: 4px 0; }
+.helptext { display: block; color: #777; font-size: 13px; }

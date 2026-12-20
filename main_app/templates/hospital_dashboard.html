@@ -3,11 +3,11 @@
 {% block title %}Hospital Dashboard{% endblock %}
 
 {% block content %}
-  <h1>Hospital dashboard</h1>
-  <a href="/announcements/create/">Post new announcement</a>
+  <h1 id="dashboard-title">Hospital dashboard</h1>
+  <a href="/announcements/create/" class="btn">Post new announcement</a>
 
   <h2>My announcements</h2>
-  <table border="1" cellpadding="6">
+  <table border="1" cellpadding="6" class="table" id="announcements-table">
     <tr>
       <th>Title</th>
       <th>Blood type</th>
@@ -33,7 +33,7 @@
   </table>
 
   <h2>Incoming donation requests</h2>
-  <table border="1" cellpadding="6">
+  <table border="1" cellpadding="6" class="table" id="requests-table">
     <tr>
       <th>Announcement</th>
       <th>Donor</th>
@@ -55,7 +55,7 @@
           {% if r.status == 'pending' %}
             <form method="post" action="/requests/{{ r.id }}/approved/" style="display:inline;">
               {% csrf_token %}
-              <button type="submit">Approve</button>
+              <button type="submit" class="btn-green">Approve</button>
             </form>
             <form method="post" action="/requests/{{ r.id }}/rejected/" style="display:inline;">
               {% csrf_token %}
@@ -64,7 +64,7 @@
           {% elif r.status == 'approved' %}
             <form method="post" action="/requests/{{ r.id }}/completed/" style="display:inline;">
               {% csrf_token %}
-              <button type="submit">Mark as completed</button>
+              <button type="submit" class="btn-outline">Mark as completed</button>
             </form>
           {% endif %}
         </td>

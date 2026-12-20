@@ -3,12 +3,12 @@
 {% block title %}Announcement{% endblock %}
 
 {% block content %}
-  <h1>{% if object %}Edit announcement{% else %}Post a new announcement{% endif %}</h1>
+  <h1 id="form-title">{% if object %}Edit announcement{% else %}Post a new announcement{% endif %}</h1>
 
-  <form method="post">
+  <form method="post" class="form" id="announcement-form">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Save</button>
-    <a href="/dashboard/">Cancel</a>
+    <a href="/dashboard/" class="btn btn-light">Cancel</a>
   </form>
 {% endblock %}

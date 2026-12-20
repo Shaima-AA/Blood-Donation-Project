@@ -3,12 +3,12 @@
 {% block title %}Donation request{% endblock %}
 
 {% block content %}
-  <h1>{% if object %}Edit donation request{% else %}Apply to donate{% endif %}</h1>
+  <h1 id="form-title">{% if object %}Edit donation request{% else %}Apply to donate{% endif %}</h1>
 
-  <form method="post">
+  <form method="post" class="form" id="request-form">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Submit request</button>
-    <a href="/requests/">Cancel</a>
+    <a href="/requests/" class="btn btn-light">Cancel</a>
   </form>
 {% endblock %}

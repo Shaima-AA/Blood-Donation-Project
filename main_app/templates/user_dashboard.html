@@ -3,10 +3,10 @@
 {% block title %}My Dashboard{% endblock %}
 
 {% block content %}
-  <h1>Welcome, {{ user.username }}</h1>
+  <h1 id="dashboard-title">Welcome, {{ user.username }}</h1>
 
   <h2>My requests</h2>
-  <table border="1" cellpadding="6">
+  <table border="1" cellpadding="6" class="table" id="my-requests-table">
     <tr>
       <th>Announcement</th>
       <th>Donation date</th>
@@ -26,7 +26,7 @@
 
   <h2>Open announcements</h2>
   {% for announcement in announcements %}
-    <div>
+    <div class="card announcement-row">
       <strong>{{ announcement.title }}</strong> -
       {{ announcement.blood_type }} -
       {{ announcement.get_urgency_display }} -

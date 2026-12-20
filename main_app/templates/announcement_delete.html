@@ -3,12 +3,12 @@
 {% block title %}Delete announcement{% endblock %}
 
 {% block content %}
-  <h1>Delete announcement</h1>
+  <h1 id="delete-title">Delete announcement</h1>
   <p>Are you sure you want to delete "{{ object.title }}"?</p>
 
-  <form method="post">
+  <form method="post" class="form">
     {% csrf_token %}
     <button type="submit">Yes, delete</button>
-    <a href="/announcements/{{ object.id }}/">Cancel</a>
+    <a href="/announcements/{{ object.id }}/" class="btn btn-light">Cancel</a>
   </form>
 {% endblock %}

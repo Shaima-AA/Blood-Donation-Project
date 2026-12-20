@@ -3,11 +3,11 @@
 {% block title %}{{ announcement.title }}{% endblock %}
 
 {% block content %}
-  <h1>{{ announcement.title }}</h1>
+  <h1 id="announcement-title">{{ announcement.title }}</h1>
 
-  <p>{{ announcement.description }}</p>
+  <p class="announcement-description">{{ announcement.description }}</p>
 
-  <ul>
+  <ul class="details-list">
     <li>Blood type needed: <strong>{{ announcement.blood_type }}</strong></li>
     <li>Urgency: {{ announcement.get_urgency_display }}</li>
     <li>Donation Date: {{ announcement.date }}</li>
@@ -16,12 +16,12 @@
   </ul>
 
   {% if not user.is_staff and announcement.is_open %}
-    <a href="/announcements/{{ announcement.id }}/apply/">Apply to donate</a>
+    <a href="/announcements/{{ announcement.id }}/apply/" class="btn">Apply to donate</a>
   {% endif %}
 
   {% if user.is_staff and announcement.created_by == user %}
-    <a href="/announcements/{{ announcement.id }}/update/">Edit</a> |
-    <a href="/announcements/{{ announcement.id }}/delete/">Delete</a>
+    <a href="/announcements/{{ announcement.id }}/update/" class="btn btn-outline">Edit</a> |
+    <a href="/announcements/{{ announcement.id }}/delete/" class="btn">Delete</a>
   {% endif %}
 
   <p><a href="/announcements/">Back to announcements</a></p>

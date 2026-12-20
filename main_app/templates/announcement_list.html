@@ -3,17 +3,17 @@
 {% block title %}Announcements{% endblock %}
 
 {% block content %}
-  <h1>Open announcements</h1>
+  <h1 id="announcements-title">Open announcements</h1>
 
   {% for announcement in announcements %}
-    <div>
-      <h3>{{ announcement.title }}</h3>
-      <p>
+    <div class="card announcement-card">
+      <h3 class="announcement-title">{{ announcement.title }}</h3>
+      <p class="announcement-meta">
         Blood type: <strong>{{ announcement.blood_type }}</strong> |
         Urgency: {{ announcement.get_urgency_display }} |
         Date: {{ announcement.date }}
       </p>
-      <a href="/announcements/{{ announcement.id }}/">View details</a>
+      <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
     </div>
     <hr>
   {% empty %}

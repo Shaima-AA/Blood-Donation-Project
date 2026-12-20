@@ -3,12 +3,12 @@
 {% block title %}Cancel request{% endblock %}
 
 {% block content %}
-  <h1>Cancel request</h1>
+  <h1 id="delete-title">Cancel request</h1>
   <p>Are you sure you want to cancel your request for "{{ object.announcement.title }}"?</p>
 
-  <form method="post">
+  <form method="post" class="form">
     {% csrf_token %}
     <button type="submit">Yes, cancel it</button>
-    <a href="/requests/">Go back</a>
+    <a href="/requests/" class="btn btn-light">Go back</a>
   </form>
 {% endblock %}
