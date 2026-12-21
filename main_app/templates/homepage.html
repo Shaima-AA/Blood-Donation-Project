@@ -5,24 +5,72 @@
 {% block content %}
 
   <h1 id="home-title" class="home-title">Your blood can save a life</h1>
- 
 
-  <h2 id="donor-title" class="home-section">I'm a donor</h2>
-  <p class="home-text">Browse urgent announcements and apply to donate.</p>
-  <a href="/auth/sign-up/" class="btn">Sign up to donate</a>
+  {% if critical %}
+    <div class="urgency-box critical-box">
+      <h2 id="critical-title" class="home-section"><span class="badge critical">Critical</span></h2>
+      <div class="cards-grid">
+        {% for announcement in critical %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> |
+              Donation date: {{ announcement.date }} |
+              Hospital: <strong>{{ announcement.created_by.get_full_name|default:announcement.created_by.username }}</strong>
+            </p>
+            {% if not user.is_staff %}
+              <a href="/announcements/{{ announcement.id }}/apply/" class="btn">Apply to donate</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
 
-  <h2 id="hospital-title" class="home-section">I'm a hospital</h2>
-  <p class="home-text">Post blood needs and manage donation requests.</p>
-  <a href="/auth/login/" class="btn">Hospital login</a>
+  {% if urgent %}
+    <div class="urgency-box urgent-box">
+      <h2 id="urgent-title" class="home-section"><span class="badge urgent">Urgent</span></h2>
+      <div class="cards-grid">
+        {% for announcement in urgent %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> |
+              Donation date: {{ announcement.date }} |
+              Hospital: <strong>{{ announcement.created_by.get_full_name|default:announcement.created_by.username }}</strong>
+            </p>
+            {% if not user.is_staff %}
+              <a href="/announcements/{{ announcement.id }}/apply/" class="btn">Apply to donate</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
 
-  <h2 id="tips-title" class="home-section">Before you donate</h2>
-  <ul class="tips-list">
-    <li>Get a good night's sleep before your donation.</li>
-    <li>Eat a healthy meal and avoid fatty food beforehand.</li>
-    <li>Drink plenty of water the day before and on the day.</li>
-    <li>Bring a valid ID.</li>
-    <li>Tell the hospital about any medication you take or if you feel unwell.</li>
-    <li>Avoid heavy exercise right after donating, and rest for a while.</li>
-  </ul>
+  {% if normal %}
+    <div class="urgency-box normal-box">
+      <h2 id="normal-title" class="home-section"><span class="badge normal">Normal</span></h2>
+      <div class="cards-grid">
+        {% for announcement in normal %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> |
+              Donation date: {{ announcement.date }} |
+              Hospital: <strong>{{ announcement.created_by.get_full_name|default:announcement.created_by.username }}</strong>
+            </p>
+            {% if not user.is_staff %}
+              <a href="/announcements/{{ announcement.id }}/apply/" class="btn">Apply to donate</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if not critical and not urgent and not normal %}
+    <p class="home-text">No open announcements right now.</p>
+  {% endif %}
 
 {% endblock %}

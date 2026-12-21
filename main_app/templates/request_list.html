@@ -8,6 +8,7 @@
   <table border="1" cellpadding="6" class="table" id="my-requests-table">
     <tr>
       <th>Announcement</th>
+      <th>Hospital</th>
       <th>Donation date</th>
       <th>Status</th>
       <th>Actions</th>
@@ -15,6 +16,7 @@
     {% for r in requests %}
       <tr>
         <td>{{ r.announcement.title }}</td>
+        <td>{{ r.announcement.created_by.get_full_name|default:r.announcement.created_by.username }}</td>
         <td>{{ r.announcement.date }}</td>
         <td>{{ r.get_status_display }}</td>
         <td>
@@ -26,7 +28,7 @@
         </td>
       </tr>
     {% empty %}
-      <tr><td colspan="4">You have not made any requests yet.</td></tr>
+      <tr><td colspan="5">You have not made any requests yet.</td></tr>
     {% endfor %}
   </table>
 {% endblock %}

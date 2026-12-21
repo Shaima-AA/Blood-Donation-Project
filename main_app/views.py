@@ -23,8 +23,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.views.generic import CreateView
 
 def homepage(request):
-    latest = Announcement.objects.filter(is_open=True)[:3]
-    return render(request, 'homepage.html', {'announcements': latest})
+    open_announcements = Announcement.objects.filter(is_open=True)
+    return render(request, 'homepage.html', {
+        'critical': open_announcements.filter(urgency='critical'),
+        'urgent': open_announcements.filter(urgency='urgent'),
+        'normal': open_announcements.filter(urgency='normal'),
+    })
 
 
 class SignUpView(CreateView):

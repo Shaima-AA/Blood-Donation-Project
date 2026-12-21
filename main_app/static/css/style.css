@@ -165,3 +165,45 @@ input[type="number"], select, textarea {
 
 .tips-list { padding-left: 20px; color: #555; }
 .tips-list li { padding: 4px 0; }
+
+
+
+
+
+/* Bigger urgency labels on the homepage */
+.home-section .badge {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 6px 22px;
+  border-radius: 20px;
+}
+
+/* Solid badge colors */
+.badge.critical { background: #C62828; color: #ffffff; }
+.badge.urgent   { background: #F57C00; color: #ffffff; }
+.badge.normal   { background: #3d8b34; color: #ffffff; }
+
+
+.announcement-card { padding: 22px; }
+.announcement-title { font-size: 22px; }
+.announcement-meta { font-size: 16px; }
+.announcement-card .btn { font-size: 16px; padding: 11px 20px; }
+
+.urgency-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+.urgency-box .home-section { margin-top: 0; }
+.critical-box { border-top: 5px solid #C62828; }
+.urgent-box   { border-top: 5px solid #F57C00; }
+.normal-box   { border-top: 5px solid #3d8b34; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.cards-grid .card { margin-bottom: 0; background: #fafafa; }
