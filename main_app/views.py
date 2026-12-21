@@ -165,4 +165,13 @@ def update_request_status(request, request_id, new_status):
 
     return redirect('/dashboard/')
 
-#adding donation time and contact number
+
+
+
+class MyAnnouncementListView(HospitalOnlyMixin, ListView):
+    model = Announcement
+    template_name = 'my_announcements.html'
+    context_object_name = 'announcements'
+
+    def get_queryset(self):
+        return Announcement.objects.filter(created_by=self.request.user)

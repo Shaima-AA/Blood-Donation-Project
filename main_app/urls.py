@@ -21,5 +21,5 @@ urlpatterns = [
     path('requests/<int:request_id>/delete/', views.RequestDeleteView.as_view()),
     
     path('requests/<int:request_id>/<str:new_status>/', views.update_request_status),
-        
+    path('announcements/mine/', views.MyAnnouncementListView.as_view()),
 ]

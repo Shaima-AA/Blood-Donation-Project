@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}My Announcements{% endblock %}
+
+{% block content %}
+  <h1 id="my-announcements-title">My announcements</h1>
+
+  {% for announcement in announcements %}
+    <div class="card announcement-card">
+      <h3 class="announcement-title">{{ announcement.title }}</h3>
+      <p class="announcement-meta">
+        Blood type: <strong>{{ announcement.blood_type }}</strong> |
+        Urgency: {{ announcement.get_urgency_display }} |
+        Date: {{ announcement.date }} |
+        Status: {% if announcement.is_open %}Open{% else %}Closed{% endif %}
+      </p>
+      <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
+      <a href="/announcements/{{ announcement.id }}/update/" class="btn btn-outline">Edit</a>
+      <a href="/announcements/{{ announcement.id }}/delete/" class="btn btn-light">Delete</a>
+    </div>
+  {% empty %}
+    <p>You have not posted any announcements yet.</p>
+  {% endfor %}
+{% endblock %}

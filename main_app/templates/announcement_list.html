@@ -11,12 +11,12 @@
       <p class="announcement-meta">
         Blood type: <strong>{{ announcement.blood_type }}</strong> </br>
         Urgency: {{ announcement.get_urgency_display }} </br>
-        Date: {{ announcement.date }} |</br>
+        Date: {{ announcement.date }} </br>
         Hospital: <strong>{{announcement.created_by.username}} </strong></br>
       </p>
       <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
     </div>
-    <hr>
+    
   {% empty %}
     <p>No open announcements right now.</p>
   {% endfor %}

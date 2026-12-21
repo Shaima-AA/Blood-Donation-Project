@@ -21,15 +21,16 @@
       LifeDrop
     </a>
 
-    <a href="/">Home</a>
+        <a href="/">Home</a>
 
     {% if user.is_authenticated %}
-      <a href="/announcements/">All Announcements</a>
 
       {% if user.is_staff %}
+        <a href="/announcements/mine/">My Announcements</a>
         <a href="/announcements/create/">Post Announcement</a>
-        <a href="/dashboard/">Dashboard</a>
+        <a href="/dashboard/">Donation Requests</a>
       {% else %}
+        <a href="/announcements/">All Announcements</a>
         <a href="/requests/">My Requests</a>
       {% endif %}
 
@@ -37,6 +38,7 @@
         {% csrf_token %}
         <button type="submit">Logout ({{ user.username }})</button>
       </form>
+
     {% else %}
       <a href="/auth/login/">Login</a>
       <a href="/auth/sign-up/">Sign up</a>
