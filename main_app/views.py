@@ -6,9 +6,18 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import Announcement , DonationRequest
 from .forms import AnnouncementForm, DonationRequestForm
 
+from django.contrib.auth.views import LoginView
 
 
 
+class CustomLoginView(LoginView):
+    def get_success_url(self):
+        next_url = self.get_redirect_url()
+        if next_url:
+            return next_url
+        if self.request.user.is_staff:
+            return '/announcements/mine/'
+        return '/announcements/'
 # Create your views here.
 from django.contrib.auth.forms import UserCreationForm 
 from django.views.generic import CreateView

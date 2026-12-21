@@ -22,4 +22,6 @@ urlpatterns = [
     
     path('requests/<int:request_id>/<str:new_status>/', views.update_request_status),
     path('announcements/mine/', views.MyAnnouncementListView.as_view()),
+
+    path('auth/login/', views.CustomLoginView.as_view()),
 ]
