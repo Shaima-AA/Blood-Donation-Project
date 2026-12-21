@@ -50,6 +50,14 @@ class AnnouncementListView (LoginRequiredMixin, ListView):
     context_object_name = 'announcements'
     queryset = Announcement.objects.filter(is_open=True)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        open_announcements = Announcement.objects.filter(is_open=True)
+        context['critical'] = open_announcements.filter(urgency='critical')
+        context['urgent'] = open_announcements.filter(urgency='urgent')
+        context['normal'] = open_announcements.filter(urgency='normal')
+        return context
+
 
 class AnnouncementDetailView(LoginRequiredMixin, DetailView):
     model = Announcement

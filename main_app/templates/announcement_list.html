@@ -5,19 +5,67 @@
 {% block content %}
   <h1 id="announcements-title">Open announcements</h1>
 
-  {% for announcement in announcements %}
-    <div class="card announcement-card">
-      <h3 class="announcement-title">{{ announcement.title }}</h3>
-      <p class="announcement-meta">
-        Blood type: <strong>{{ announcement.blood_type }}</strong> </br>
-        Urgency: {{ announcement.get_urgency_display }} </br>
-        Date: {{ announcement.date }} </br>
-        Hospital: <strong>{{announcement.created_by.username}} </strong></br>
-      </p>
-      <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
+  {% if critical %}
+    <div class="urgency-box critical-box">
+      <h2 id="critical-title" class="home-section"><span class="badge critical">Critical</span></h2>
+      <div class="cards-grid">
+        {% for announcement in critical %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> <br>
+              Urgency: {{ announcement.get_urgency_display }} <br>
+              Date: {{ announcement.date }} <br>
+              Hospital: <strong>{{ announcement.created_by.username }} </strong><br>
+            </p>
+            <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
+          </div>
+        {% endfor %}
+      </div>
     </div>
-    
-  {% empty %}
+  {% endif %}
+
+  {% if urgent %}
+    <div class="urgency-box urgent-box">
+      <h2 id="urgent-title" class="home-section"><span class="badge urgent">Urgent</span></h2>
+      <div class="cards-grid">
+        {% for announcement in urgent %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> <br>
+              Urgency: {{ announcement.get_urgency_display }} <br>
+              Date: {{ announcement.date }} <br>
+              Hospital: <strong>{{ announcement.created_by.username }} </strong><br>
+            </p>
+            <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if normal %}
+    <div class="urgency-box normal-box">
+      <h2 id="normal-title" class="home-section"><span class="badge normal">Normal</span></h2>
+      <div class="cards-grid">
+        {% for announcement in normal %}
+          <div class="card announcement-card">
+            <h3 class="announcement-title">{{ announcement.title }}</h3>
+            <p class="announcement-meta">
+              Blood type: <strong>{{ announcement.blood_type }}</strong> <br>
+              Urgency: {{ announcement.get_urgency_display }} <br>
+              Date: {{ announcement.date }} <br>
+              Hospital: <strong>{{ announcement.created_by.username }} </strong><br>
+            </p>
+            <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if not critical and not urgent and not normal %}
     <p>No open announcements right now.</p>
-  {% endfor %}
+  {% endif %}
 {% endblock %}

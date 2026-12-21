@@ -18,12 +18,12 @@
         <td>{{ r.announcement.title }}</td>
         <td>{{ r.announcement.created_by.get_full_name|default:r.announcement.created_by.username }}</td>
         <td>{{ r.announcement.date }}</td>
-        <td>{{ r.get_status_display }}</td>
-        <td>
-          <a href="/requests/{{ r.id }}/">View</a>
+        <td><span class="badge {{ r.status }}">{{ r.get_status_display }}</span></td>
+        <td class="actions">
+          <a href="/requests/{{ r.id }}/" class="btn btn-light btn-sm">View</a>
           {% if r.status == 'pending' %}
-            | <a href="/requests/{{ r.id }}/update/">Edit</a>
-            | <a href="/requests/{{ r.id }}/delete/">Cancel</a>
+            <a href="/requests/{{ r.id }}/update/" class="btn btn-outline btn-sm">Edit</a>
+            <a href="/requests/{{ r.id }}/delete/" class="btn btn-sm">Cancel</a>
           {% endif %}
         </td>
       </tr>

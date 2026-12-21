@@ -207,3 +207,6 @@ input[type="number"], select, textarea {
   gap: 14px;
 }
 .cards-grid .card { margin-bottom: 0; background: #fafafa; }
+
+
+.actions { white-space: nowrap; }
