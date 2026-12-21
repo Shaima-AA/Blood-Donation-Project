@@ -11,7 +11,8 @@
       <p class="announcement-meta">
         Blood type: <strong>{{ announcement.blood_type }}</strong> |
         Urgency: {{ announcement.get_urgency_display }} |
-        Date: {{ announcement.date }}
+        Date: {{ announcement.date }} |
+        Hospital: <strong>{{announcement.created_by.username}} </strong>
       </p>
       <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
     </div>
