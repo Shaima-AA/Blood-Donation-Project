@@ -9,10 +9,10 @@
     <div class="card announcement-card">
       <h3 class="announcement-title">{{ announcement.title }}</h3>
       <p class="announcement-meta">
-        Blood type: <strong>{{ announcement.blood_type }}</strong> |
-        Urgency: {{ announcement.get_urgency_display }} |
-        Date: {{ announcement.date }} |
-        Hospital: <strong>{{announcement.created_by.username}} </strong>
+        Blood type: <strong>{{ announcement.blood_type }}</strong> </br>
+        Urgency: {{ announcement.get_urgency_display }} </br>
+        Date: {{ announcement.date }} |</br>
+        Hospital: <strong>{{announcement.created_by.username}} </strong></br>
       </p>
       <a href="/announcements/{{ announcement.id }}/" class="btn">View details</a>
     </div>
