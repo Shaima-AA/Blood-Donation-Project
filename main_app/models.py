@@ -24,7 +24,7 @@ Status = [
 class Announcement(models.Model):
     title = models.CharField(max_length=150)
     description = models.TextField()
-    blood_type = models.CharField(max_length=3, choices=Blood_Types)
+    blood_type = models.CharField(max_length=30)    
     urgency = models.CharField(max_length=10, choices=Urgency, default='normal')
     date = models.DateField()
     is_open = models.BooleanField(default=True)
