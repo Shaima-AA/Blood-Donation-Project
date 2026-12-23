@@ -59,7 +59,9 @@ nav form button {
   color: #ffffff;
 }
 nav form button:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+  color: var(--text);
+  border-color: #ffffff;
 }
 .logo {
   display: flex;
@@ -69,9 +71,9 @@ nav form button:hover {
   font-weight: 700;
   color: white;
   margin-right: auto;
-  padding: 0 !important;
+    padding: 0 18px 0 0 !important;
 }
-.logo:hover { background: none !important; }
+.logo:hover { background: white !important; }
 .logo-circle {
   width: 36px;
   height: 36px;
